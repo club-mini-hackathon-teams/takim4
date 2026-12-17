@@ -2,32 +2,26 @@
 
 GDGoC Bilkent Mini Hackathon · Takım 4
 
-BilPlan, Bilkent öğrencilerinin Erasmus puanını hesaplar ve kendi bölümlerinde geçmiş yıllarda yerleşen öğrencilerin puanlarıyla karşılaştırır. Bölüm grafiğinde yıllara göre değişimi, üniversite listesinde ise hibeli ve hibesiz yerleşmeleri inceleyebilirsin.
+BilPlan, Erasmus puanını hesaplar. Bölümünden hangi üniversitelere kaç puanla gidildiğini ve hibe için en düşük puanı görebilirsin.
 
-## Çalıştırma
+## Kullanım
 
-[index.html](index.html) dosyasını bilgisayarında bir tarayıcıyla aç. Kurulum, sunucu veya derleme gerekmez. Uygulama çevrimdışı çalışır.
+[index.html](index.html) dosyasını tarayıcıda aç. Kurulum veya internet gerekmez.
 
-1. Bölümünü seç ve not ortalamanı gir.
-2. ENG 101 ve ENG 102 notlarını seç. Boş bıraktığın ders puana katkı yapmaz.
-3. Puanını ve bölüm sonuçlarını incele. Örneğin 3,50 ortalama, ENG 101 için A ve ENG 102 için B ile sonuç 73,33 olur.
+1. Bölümünü seç ve ortalamanı gir.
+2. ENG 101 ve ENG 102 notlarını seç.
+3. Puanını geçmiş sonuçlarla karşılaştır.
 
-Tarayıcı izin verdiğinde profil bilgileri yerel olarak saklanır. **Clear** düğmesi kayıtlı profili temizler.
+**Örnek:** 3,50 ortalama, ENG 101 A ve ENG 102 B ile puanın **73,33** olur.
 
-## Veriler ve kapsam
+**Clear** tarayıcıya kaydedilen bilgilerini siler.
 
-- [Yerleşme verileri](data/placements.js) 2026–2027 dönemine ait 435 kayıt içerir.
-- [Geçmiş sonuçlar](data/history.js) 2021–2022 ile 2026–2027 arasındaki beş dönemi kapsar. 2025–2026 verisi eksiktir.
-- Veriler Bilkent yerleşme sonuçlarından hazırlanmış ve öğrenci numaraları çıkarılmıştır. Reddedilen başvurular veri kümesinde yer almaz.
+## Veriler
 
-Geçmiş puan aralıkları yerleşme olasılığı veya hibe garantisi vermez. Başvuru öncesinde [Bilkent’in güncel uygulama esaslarını](https://w3.bilkent.edu.tr/tr/uluslararasi-degisim-programlari-uygulama-esaslari/) kontrol et.
+[2026–2027 sonuçlarında](data/placements.js) 435 yerleşme var. [Geçmiş sonuçlar](data/history.js) beş dönemi kapsıyor. 2025–2026 verisi eksik.
 
-## Geliştirme
+Yalnızca yerleşen öğrencilerin anonim verileri kullanıldı. Önceki puanlar yerleşme veya hibe garantisi vermez. [Bilkent Erasmus kuralları](https://w3.bilkent.edu.tr/tr/uluslararasi-degisim-programlari-uygulama-esaslari/)
 
-Puan ve yerleşme hesaplarını test etmek için Node.js ile proje kökünde şu komutu çalıştır.
+## Test
 
-```sh
-node tests/check.cjs
-```
-
-Kod yapısı ve tarayıcı kontrolleri [AGENTS.md](AGENTS.md) dosyasında yer alıyor.
+Node.js ile `node tests/check.cjs` çalıştır. Ayrıntılar [AGENTS.md](AGENTS.md) dosyasında.
