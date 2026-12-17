@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BilPlan — Can I Go on Erasmus?</title>
+  <meta name="description" content="Calculate your Bilkent Erasmus score and see how it compares to 2026–2027 accepted placements in your department.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BP</span>
+          <span class="brand-name">BilPlan</span>
+        </div>
+        <span class="season-pill">2026–2027 Placement Data</span>
+      </div>
+      <div class="hero-copy">
+        <h1>Can I go on Erasmus?</h1>
+        <p class="hero-lead">
+          Calculate your official Bilkent application score and compare it against last year's accepted students in your department.
+        </p>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="controls-column" aria-label="Score calculator inputs">
+        <section class="card form-card">
+          <div class="card-head">
+            <h2>Your Academic Profile</h2>
+            <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
+          </div>
+
+          <form id="erasmus-form" novalidate>
+            <div class="field">
+              <label for="dept-input">Department</label>
+              <div class="combobox" id="dept-combobox">
+                <input
+                  type="text"
+                  id="dept-input"
+                  class="input combobox-input"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="dept-listbox"
+                  aria-haspopup="listbox"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Search department (e.g. Bilgisayar, Isletme)..."
+                >
+                <button
+                  type="button"
+                  id="dept-clear-btn"
+                  class="combo-icon-btn combo-clear"
+                  aria-label="Clear department"
+                  hidden
+                >&times;</button>
+                <button
+                  type="button"
+                  id="dept-toggle-btn"
+                  class="combo-icon-btn combo-chevron"
+                  aria-label="Toggle department list"
+                  tabindex="-1"
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <ul
+                  id="dept-listbox"
+                  class="combobox-list"
+                  role="listbox"
+                  aria-label="Departments"
+                  hidden
+                ></ul>
+              </div>
+              <p class="field-hint" id="dept-hint">Turkish &amp; ASCII search supported.</p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="cgpa-input">CGPA</label>
+                <span class="label-meta">0.00 – 4.00 (min 2.50 to apply)</span>
+              </div>
+              <input
+                type="number"
+                id="cgpa-input"
+                class="input input-numeric"
+                min="0"
+                max="4"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="e.g. 3.25"
+                aria-describedby="cgpa-error cgpa-slider-hint"
+              >
+              <div class="slider-wrap">
+                <input
+                  type="range"
+                  id="cgpa-slider"
+                  class="cgpa-slider"
+                  min="0"
+                  max="4"
+                  step="0.01"
+                  value="2.50"
+                  aria-label="Adjust CGPA"
+                >
+                <div class="slider-ticks" aria-hidden="true">
+                  <span>0.0</span>
+                  <span class="tick-cutoff">2.50 min</span>
+                  <span>4.0</span>
+                </div>
+              </div>
+              <p class="field-error" id="cgpa-error" role="alert" hidden></p>
+              <span class="sr-only" id="cgpa-slider-hint">Enter a CGPA between 0.00 and 4.00. At least 2.50 is required to apply.</span>
+            </div>
+
+            <div class="grades-grid">
+              <div class="field">
+                <label for="eng101-select">ENG 101</label>
+                <select id="eng101-select" class="input select-input"></select>
+              </div>
+              <div class="field">
+                <label for="eng102-select">ENG 102</label>
+                <select id="eng102-select" class="input select-input"></select>
+              </div>
+            </div>
+          </form>
+
+          <div class="formula-box" aria-label="Bilkent Erasmus scoring formula">
+            <p class="formula-title">Official Formula</p>
+            <p class="formula-math">Score = <sup>100</sup>&frasl;<sub>3</sub> &times; (CGPA &minus; 2.5) + ENG 101 + ENG 102</p>
+            <p class="formula-note">Max score is 102.00 (50 from CGPA + 52 from two A+ grades).</p>
+          </div>
+        </section>
+      </aside>
+
+      <div class="results-column" id="results" tabindex="-1">
+        <section class="card score-card" aria-labelledby="score-heading" aria-live="polite">
+          <div class="score-header">
+            <div>
+              <h2 id="score-heading" class="eyebrow">Your Erasmus Score</h2>
+              <div class="score-display-row">
+                <p class="score-value" id="score-total">—</p>
+                <span class="score-cap" id="score-cap">/ 102</span>
+              </div>
+            </div>
+            <div id="eligibility-badge" class="status-pill pill-neutral">Enter CGPA</div>
+          </div>
+
+          <div id="ineligible-banner" class="alert-banner" role="status" hidden></div>
+
+          <div class="breakdown-grid" id="score-breakdown" aria-label="Score breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label">CGPA Points</span>
+              <span class="breakdown-value" id="pts-gpa">—</span>
+              <span class="breakdown-sub">max 50.00</span>
+            </div>
+            <div class="breakdown-op" aria-hidden="true">+</div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">ENG 101</span>
+              <span class="breakdown-value" id="pts-eng101">—</span>
+              <span class="breakdown-sub" id="pts-eng101-grade">grade —</span>
+            </div>
+            <div class="breakdown-op" aria-hidden="true">+</div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">ENG 102</span>
+              <span class="breakdown-value" id="pts-eng102">—</span>
+              <span class="breakdown-sub" id="pts-eng102-grade">grade —</span>
+            </div>
+          </div>
+
+          <div class="composition-bar" id="composition-bar" aria-hidden="true">
+            <div class="comp-seg comp-gpa" id="comp-gpa"></div>
+            <div class="comp-seg comp-eng" id="comp-eng"></div>
+          </div>
+        </section>
+
+        <section class="card standing-card" aria-labelledby="standing-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="standing-heading">Department Standing</h2>
+              <p class="card-subtitle" id="standing-subtitle">Select a department to view 2026–2027 score ranges.</p>
+            </div>
+            <span class="count-chip" id="dept-total-chip" hidden></span>
+          </div>
+
+          <div id="standing-content"></div>
+        </section>
+
+        <section class="card universities-card" aria-labelledby="uni-heading">
+          <div class="card-head uni-head">
+            <div>
+              <h2 id="uni-heading">Partner Universities</h2>
+              <p class="card-subtitle" id="uni-subtitle">Accepted placements by partner university from last year.</p>
+            </div>
+          </div>
+
+          <div id="uni-filters" class="filter-bar" role="group" aria-label="Filter universities by last year's score match" hidden></div>
+          <div id="uni-list" class="uni-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="disclaimer-footer" role="contentinfo">
+      <div class="disclaimer-inner">
+        <p class="disclaimer-title">Important Disclaimer</p>
+        <p class="disclaimer-text">
+          This tool uses <strong>2026–2027 accepted Bilkent Erasmus placements</strong> only — rejected applicants are not included in the dataset.
+          Past cutoffs vary each year with applicant pools and quotas; results shown here are for historical reference and are <strong>not a probability or a promise</strong> of placement or funding.
+          Verify all rules in the
+          <a
+            href="https://w3.bilkent.edu.tr/tr/uluslararasi-degisim-programlari-uygulama-esaslari/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >official Bilkent International Exchange Programs guidelines</a>.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data/placements.js"></script>
+  <script src="js/erasmus.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/combobox.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/number-line.js"></script>
+  <script src="js/standing.js"></script>
+  <script src="js/universities.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
