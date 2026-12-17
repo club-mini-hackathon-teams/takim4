@@ -97,11 +97,25 @@
     ]);
   }
 
+  function buildGrantStat(country) {
+    const grant = App.grants ? App.grants.forCountry(country) : null;
+    if (!grant) {
+      return null;
+    }
+    if (grant.amount != null) {
+      return statItem("If funded: ", "EUR " + grant.amount + "/month");
+    }
+    return el("span", { className: "uni-stat-item" }, [
+      el("strong", { text: grant.label })
+    ]);
+  }
+
   function buildCardStats(item) {
     return el("div", { className: "uni-stats" }, [
       statItem("Accepted: ", formatPlacementBreakdown(item)),
       statItem("Score range: ", format.range(item.min, item.max)),
-      item.fundedMin != null ? statItem("Lowest funded: ", format.score(item.fundedMin)) : null
+      item.fundedMin != null ? statItem("Lowest funded: ", format.score(item.fundedMin)) : null,
+      buildGrantStat(item.country)
     ]);
   }
 
