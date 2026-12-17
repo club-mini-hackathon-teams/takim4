@@ -12,48 +12,31 @@
     return { tone: tone, text: text };
   }
 
-  function yourScore(score) {
-    return "Your score (" + format.score(score) + ")";
-  }
-
-  function fundedSummary(score, stats, deptLabel) {
+  function fundedSummary(score, stats) {
     const funded = stats.funded;
-    const where = ") in " + deptLabel + ".";
-    if (funded.count === 0) {
-      return null;
-    }
+    if (!funded.count || score < funded.min) return null;
     if (score >= funded.max) {
-      return makeSummary("is-funded", yourScore(score) +
-        " is at or above last year's highest funded placement (" + format.score(funded.max) + where);
+      return makeSummary("is-funded", "You match or beat the top funded score (" + format.score(funded.max) + ").");
     }
     if (score >= funded.median) {
-      return makeSummary("is-funded", yourScore(score) +
-        " is at or above last year's funded median (" + format.score(funded.median) + where);
+      return makeSummary("is-funded", "Your score meets or exceeds the funded median (" + format.score(funded.median) + ").");
     }
-    if (score >= funded.min) {
-      return makeSummary("is-funded", yourScore(score) +
-        " sits within last year's funded range (" + format.range(funded.min, funded.max) + where);
-    }
-    return null;
+    return makeSummary("is-funded", "Your score is in the funded range (" +
+      format.range(funded.min, funded.max) + ").");
   }
 
-  function unfundedSummary(score, stats, deptLabel) {
-    const funded = stats.funded;
-    const unfunded = stats.unfunded;
-    if (unfunded.count === 0 || score < unfunded.min) {
-      return null;
+  function unfundedSummary(score, stats) {
+    const { funded, unfunded } = stats;
+    if (!unfunded.count || score < unfunded.min) return null;
+    if (funded.count) {
+      return makeSummary("is-placed", "You’re " + format.score(funded.min - score) +
+        " points below the lowest funded score (" + format.score(funded.min) + ").");
     }
-    if (funded.count > 0) {
-      return makeSummary("is-placed", yourScore(score) +
-        " sits in last year's unfunded range — " + format.score(funded.min - score) +
-        " pts below the lowest funded placement (" + format.score(funded.min) + ").");
-    }
-    return makeSummary("is-placed", yourScore(score) +
-      " sits within last year's accepted (unfunded) range (" +
-      format.range(unfunded.min, unfunded.max) + ") in " + deptLabel + ".");
+    return makeSummary("is-placed", "You meet the placement minimum (" +
+      format.score(unfunded.min) + "). No funded places were recorded.");
   }
 
-  function belowRangeSummary(score, stats, deptLabel) {
+  function belowRangeSummary(score, stats) {
     const minimums = [stats.funded, stats.unfunded]
       .filter(function (bucket) {
         return bucket.count > 0;
@@ -65,28 +48,24 @@
       return null;
     }
     const lowest = Math.min.apply(null, minimums);
-    return makeSummary("is-below", yourScore(score) + " is " + format.score(lowest - score) +
-      " pts below last year's lowest accepted placement (" + format.score(lowest) + ") in " + deptLabel + ".");
+    return makeSummary("is-below", "You’re " + format.score(lowest - score) +
+      " points below the lowest accepted score (" + format.score(lowest) + ").");
   }
 
-  /* Returns { tone, text } or null when there is nothing to say. */
-  function buildSummary(stats, deptLabel, scoreState) {
+  function buildSummary(stats, scoreState) {
     if (scoreState.status === "empty") {
-      return makeSummary("", "Enter your CGPA and ENG 101/102 grades to place your marker on the scale for " +
-        deptLabel + ".");
+      return makeSummary("", "Enter your grades to compare scores.");
     }
     if (scoreState.status === "invalid") {
-      return makeSummary("is-ineligible", "Fix the CGPA value above to compare your score against " +
-        deptLabel + ".");
+      return makeSummary("is-ineligible", "Check your CGPA to compare scores.");
     }
     if (scoreState.status === "ineligible") {
-      return makeSummary("is-ineligible", "Not eligible under 2.50 CGPA. Last year's accepted ranges for " +
-        deptLabel + " are shown below as a target reference.");
+      return makeSummary("is-ineligible", "You need a CGPA of at least 2.50 to apply.");
     }
     const score = scoreState.result.total;
-    return fundedSummary(score, stats, deptLabel) ||
-      unfundedSummary(score, stats, deptLabel) ||
-      belowRangeSummary(score, stats, deptLabel);
+    return fundedSummary(score, stats) ||
+      unfundedSummary(score, stats) ||
+      belowRangeSummary(score, stats);
   }
 
   function buildSummaryNode(summary) {
@@ -106,7 +85,7 @@
 
   function renderStats(stats, deptLabel, scoreState) {
     const userScore = scoreState.status === "eligible" ? scoreState.result.total : null;
-    const summary = buildSummary(stats, deptLabel, scoreState);
+    const summary = buildSummary(stats, scoreState);
 
     refs.deptTotalChip.hidden = false;
     refs.deptTotalChip.textContent = format.pluralize(stats.count, "student", "students");
@@ -125,22 +104,22 @@
 
     if (!department) {
       renderEmpty(
-        "Select a department to view 2026–2027 score ranges.",
-        "No department selected",
-        "Pick your department on the left to see last year's funded and unfunded score bands."
+        "2026–2027 placements",
+        "Choose your department",
+        "See scores with and without funding."
       );
       return;
     }
 
     const deptLabel = App.data.departmentLabel(department);
     const stats = App.data.departmentStats(department);
-    const subtitle = deptLabel + " — 2026–2027 accepted placements";
+    const subtitle = deptLabel + " — 2026–2027 placements";
 
     if (stats.count === 0) {
       renderEmpty(
         subtitle,
         "No placement records found",
-        "There are no 2026–2027 accepted placements recorded for " + deptLabel + "."
+        "There are no 2026–2027 placements recorded for " + deptLabel + "."
       );
       return;
     }

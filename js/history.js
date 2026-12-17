@@ -1,4 +1,4 @@
-/* "How scores moved" card: multi-year history index, accessible table and view. */
+/* "Scores by year" card: multi-year history index, accessible table and view. */
 (function (App) {
   "use strict";
 
@@ -122,7 +122,7 @@
     const details = el("details", { className: "history-details", open: tableOpen }, [
       el("summary", {
         className: "history-details-summary",
-        text: "Yearly numbers (accessible table)"
+        text: "View table"
       }),
       el("div", { className: "history-table-scroll" }, [
         el("table", { className: "history-table" }, [
@@ -144,7 +144,7 @@
   function buildNote() {
     return el("p", {
       className: "history-note",
-      text: "Only placed undergraduate students are included (rejected applicants are not in the dataset). 2025–2026 data is missing."
+      text: "Undergraduate placements only. No data for 2025–2026."
     });
   }
 
@@ -180,7 +180,7 @@
     const userScore = scoreState.status === "eligible" ? scoreState.result.total : null;
     refs.historySubtitle.textContent =
       deptLabel + " — " + format.pluralize(data.yearsWithData, "year", "years") +
-      " of placed scores (" + format.pluralize(data.totalCount, "placement", "placements") + ")";
+      " (" + format.pluralize(data.totalCount, "placement", "placements") + ")";
 
     refs.historyContent.appendChild(App.historyChart.build(data.series, deptLabel, userScore));
     refs.historyContent.appendChild(App.historyChart.buildLegend(userScore));

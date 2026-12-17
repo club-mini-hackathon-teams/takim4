@@ -114,9 +114,9 @@
     refs.ptsGpa.textContent = format.score(scoreState.result.gpaPoints);
     setBadge("pill-ineligible", "Below 2.50 CGPA");
     setBanner(
-      "Bilkent requires a minimum CGPA of 2.50 to apply for Erasmus. You need +" +
+      "Raise your CGPA by " +
         gap.toFixed(2) +
-        " CGPA to meet the eligibility threshold."
+        " to reach 2.50."
     );
     setComposition(0, 0);
   }

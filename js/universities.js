@@ -14,9 +14,9 @@
   ];
 
   const STATUS_BADGES = {
-    funded: { badgeClass: "badge-funded", itemClass: "status-funded", label: "Funded last year at this score" },
-    placed: { badgeClass: "badge-placed", itemClass: "status-placed", label: "Placed last year at this score" },
-    below: { badgeClass: "badge-below", itemClass: "status-below", label: "Below last year's lowest" }
+    funded: { badgeClass: "badge-funded", itemClass: "status-funded", label: "Meets past funding minimum" },
+    placed: { badgeClass: "badge-placed", itemClass: "status-placed", label: "Meets past placement minimum" },
+    below: { badgeClass: "badge-below", itemClass: "status-below", label: "Below past minimum" }
   };
 
   const INELIGIBLE_BADGE = { badgeClass: "badge-ineligible", itemClass: "", label: "Not eligible (CGPA < 2.50)" };
@@ -136,10 +136,10 @@
 
   function renderNoDepartment() {
     refs.uniFilters.hidden = true;
-    refs.uniSubtitle.textContent = "Accepted placements by partner university from last year.";
+    refs.uniSubtitle.textContent = "2026–2027 placements";
     renderEmptyList(
-      "Partner universities will appear here",
-      "Choose a department to explore every university that accepted students in 2026–2027."
+      "Where could you go?",
+      "Choose a department to see its partner universities."
     );
   }
 
@@ -190,7 +190,7 @@
     if (visible.length === 0) {
       renderEmptyList(
         "No universities in this category",
-        "Try another filter above or adjust your CGPA and English grades to explore more options."
+        "Try another filter or change your grades."
       );
       return;
     }
