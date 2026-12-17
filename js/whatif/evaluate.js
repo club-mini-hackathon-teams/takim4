@@ -80,7 +80,7 @@
         " in summer school or the next term can keep " + firstDep + more + " from shifting back.";
     }
     if (!cgpaEval.ready) {
-      return "Enter your current CGPA and graded credits on the left to estimate CGPA and Erasmus effects, " +
+      return "Enter your current CGPA and graded credits in your profile to estimate CGPA and Erasmus effects, " +
         "then confirm graduation impact with your academic advisor.";
     }
     if (erasmusEval.transition === "already-ineligible") {

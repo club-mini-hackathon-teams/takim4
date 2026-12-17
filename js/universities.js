@@ -178,6 +178,8 @@
       renderFilters(universities, function (key) {
         App.state.uniFilter = key;
         render(scoreState);
+        const active = refs.uniFilters.querySelector('[aria-pressed="true"]');
+        if (active) active.focus({ preventScroll: true });
       });
     } else {
       App.state.uniFilter = "all";

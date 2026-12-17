@@ -135,6 +135,7 @@
   function bindProgramAndSemester(onChange) {
     refs.programSelect.addEventListener("change", function () {
       state.programId = refs.programSelect.value;
+      state.creditsCustom = false;
       const curriculum = store.findCurriculum(state.programId);
       state.semesterKey = store.defaultSemesterKey(curriculum);
       state.selectedCourseIndex = null;

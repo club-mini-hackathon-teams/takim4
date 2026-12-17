@@ -83,7 +83,9 @@
   function restoreFields(saved) {
     const curriculum = findCurriculum(saved.programId);
     state.programId = curriculum ? curriculum.id : "";
-    state.semesterKey = hasSemester(curriculum, saved.semesterKey)
+    const sameProgram = curriculum && curriculum.id === saved.programId;
+    const sameSemester = sameProgram && hasSemester(curriculum, saved.semesterKey);
+    state.semesterKey = sameSemester
       ? saved.semesterKey
       : defaultSemesterKey(curriculum);
     if (typeof saved.cgpa === "string") state.cgpa = saved.cgpa;
@@ -91,14 +93,14 @@
     if (typeof saved.eng102 === "string" && isValidGrade(saved.eng102)) state.eng102 = saved.eng102;
 
     const estimated = String(estimateCreditsBefore(curriculum, state.semesterKey));
-    state.creditsCustom = saved.creditsCustom === true;
+    state.creditsCustom = Boolean(sameProgram && saved.creditsCustom === true);
     state.gradedCredits = state.creditsCustom && typeof saved.gradedCredits === "string"
       ? saved.gradedCredits
       : estimated;
 
     const courses = currentCourses();
     const idx = saved.selectedCourseIndex;
-    state.selectedCourseIndex = Number.isInteger(idx) && idx >= 0 && idx < courses.length
+    state.selectedCourseIndex = sameSemester && Number.isInteger(idx) && idx >= 0 && idx < courses.length
       ? idx
       : null;
   }
