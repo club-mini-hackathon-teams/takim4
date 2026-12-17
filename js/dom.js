@@ -37,6 +37,10 @@
     deptTotalChip: byId("dept-total-chip"),
     standingContent: byId("standing-content"),
 
+    historyCard: byId("history-card"),
+    historySubtitle: byId("history-subtitle"),
+    historyContent: byId("history-content"),
+
     uniSubtitle: byId("uni-subtitle"),
     uniFilters: byId("uni-filters"),
     uniList: byId("uni-list")

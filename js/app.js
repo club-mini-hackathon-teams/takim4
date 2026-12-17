@@ -13,6 +13,7 @@
     const scoreState = App.score.evaluate(state, App.form.hasBadCgpaInput());
     App.score.render(scoreState);
     App.standing.render(scoreState);
+    App.history.render(scoreState);
     App.universities.render(scoreState);
   }
 
