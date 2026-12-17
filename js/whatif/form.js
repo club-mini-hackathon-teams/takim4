@@ -32,7 +32,7 @@
 
   function populateGradeSelect(select) {
     dom.clearChildren(select);
-    select.appendChild(dom.el("option", { value: "", text: "Select grade (0)" }));
+    select.appendChild(dom.el("option", { value: "", text: "Select grade" }));
     store.gradeLetters().forEach(function (letter) {
       const label = letter + " (+" + store.pointsForGrade(letter) + ")";
       select.appendChild(dom.el("option", { value: letter, text: label }));

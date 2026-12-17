@@ -1,23 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap");
-
-/* BilPlan — Can I Go on Erasmus?
-   Apple Liquid Glass design language (iOS 26 / macOS Tahoe) */
-
-/* 1. Design Tokens */
+/* BilPlan shared theme */
 :root {
-  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 
   /* Canvas & inks (WCAG AA compliant on translucent light glass) */
-  --canvas: #eef3fb;
-  --ink: #16181f;
+  --canvas: #f4f7fc;
+  --ink: #13264a;
   --ink-secondary: #3c3f4c;
-  --ink-muted: #555968;
+  --ink-muted: #50617b;
 
   /* Apple system colors (vibrant fills + WCAG AA text shades) */
-  --blue: #007aff;
-  --blue-strong: #005bc4;
-  --blue-text: #0058cc;
+  --blue: #2759db;
+  --blue-strong: #1744bc;
+  --blue-text: #1744bc;
   --blue-tint: rgba(0, 122, 255, 0.14);
 
   --green: #34c759;
@@ -41,7 +36,7 @@
   --neutral-border: rgba(118, 118, 128, 0.24);
 
   /* Liquid Glass materials & optics */
-  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.52) 100%);
+  --glass-bg: #fff;
   --glass-bg-subtle: rgba(255, 255, 255, 0.54);
   --glass-bg-hover: rgba(255, 255, 255, 0.8);
   --glass-bg-popover: rgba(255, 255, 255, 0.88);
@@ -49,25 +44,24 @@
   --glass-track: rgba(22, 24, 31, 0.08);
   --glass-hairline: rgba(22, 24, 31, 0.09);
 
-  --glass-edge: rgba(255, 255, 255, 0.8);
+  --glass-edge: #dce3ef;
   --glass-edge-soft: rgba(255, 255, 255, 0.64);
-  --glass-blur: blur(26px) saturate(190%);
-  --glass-blur-soft: blur(16px) saturate(170%);
+  --glass-blur: none;
+  --glass-blur-soft: none;
   --glass-blur-popover: blur(32px) saturate(210%);
 
   /* Specular highlights & depth */
-  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(255, 255, 255, 0.28);
-  --specular-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --shadow-glass: 0 20px 48px -16px rgba(20, 34, 68, 0.16), 0 6px 18px -4px rgba(20, 34, 68, 0.07),
-    0 0 0 0.5px rgba(22, 24, 31, 0.06);
+  --specular: inset 0 0 transparent;
+  --specular-subtle: inset 0 0 transparent;
+  --shadow-glass: 0 6px 20px -12px #16315c35;
   --shadow-float: 0 18px 40px -10px rgba(20, 34, 68, 0.22), 0 4px 12px rgba(20, 34, 68, 0.08),
     0 0 0 0.5px rgba(22, 24, 31, 0.08);
   --shadow-control: 0 2px 8px rgba(20, 34, 68, 0.07), 0 0 0 0.5px rgba(22, 24, 31, 0.08);
 
   /* Continuous radii & motion */
-  --radius-card: 28px;
-  --radius-panel: 22px;
-  --radius-inner: 20px;
+  --radius-card: 20px;
+  --radius-panel: 14px;
+  --radius-inner: 12px;
   --radius-pill: 9999px;
   --focus-ring: 0 0 0 3.5px rgba(0, 122, 255, 0.34);
   --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
@@ -95,20 +89,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(62% 52% at 8% 4%, rgba(90, 200, 250, 0.34) 0%, transparent 66%),
-    radial-gradient(54% 48% at 92% 8%, rgba(162, 132, 255, 0.26) 0%, transparent 64%),
-    radial-gradient(50% 46% at 84% 88%, rgba(255, 169, 77, 0.24) 0%, transparent 66%),
-    radial-gradient(56% 50% at 14% 90%, rgba(52, 199, 89, 0.2) 0%, transparent 65%),
-    radial-gradient(46% 42% at 52% 44%, rgba(0, 122, 255, 0.1) 0%, transparent 70%),
-    linear-gradient(150deg, #f3f7ff 0%, #edf2fc 48%, #f4f1fb 100%);
-}
+
 
 /* Tabular figures across numeric values */
 .season-pill, .count-chip, .label-meta, .input-numeric, .combo-option-count,
@@ -155,6 +136,45 @@ body::before {
   max-width: 1140px;
   margin: 0 auto;
   padding: 16px 12px 44px;
+}
+
+.page-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--specular-subtle), var(--shadow-control);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: background-color 0.18s var(--ease-glass), color 0.18s var(--ease-glass),
+    box-shadow 0.18s var(--ease-glass);
+}
+
+.nav-pill:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.nav-pill.is-current {
+  background: linear-gradient(180deg, #006fe6 0%, var(--blue-strong) 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px -3px rgba(0, 91, 196, 0.42);
 }
 
 .site-header {
@@ -946,15 +966,15 @@ body::before {
   .page { padding: 36px 28px 64px; }
   .site-header { margin-bottom: 26px; }
   .workspace { grid-template-columns: 372px minmax(0, 1fr); gap: 24px; }
-  .controls-column { position: sticky; top: 24px; }
-  .card, .disclaimer-footer { border-radius: 30px; }
+
+  .card, .disclaimer-footer { border-radius: var(--radius-card); }
   .disclaimer-footer { padding: 20px 24px; }
 }
 
 /* 12. Capability & User Preference Fallbacks */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root {
-    --glass-bg: rgba(255, 255, 255, 0.92);
+    --glass-bg: #fff;
     --glass-bg-subtle: rgba(248, 250, 254, 0.94);
     --glass-bg-popover: #ffffff;
     --glass-input: rgba(255, 255, 255, 0.96);
@@ -963,15 +983,15 @@ body::before {
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --glass-bg: #ffffff;
+    --glass-bg: #fff;
     --glass-bg-subtle: #f5f7fb;
     --glass-bg-hover: #eef2f9;
     --glass-bg-popover: #ffffff;
     --glass-input: #ffffff;
-    --glass-edge: rgba(22, 24, 31, 0.16);
+    --glass-edge: #dce3ef;
     --glass-edge-soft: rgba(22, 24, 31, 0.14);
-    --specular: none;
-    --specular-subtle: none;
+    --specular: inset 0 0 transparent;
+    --specular-subtle: inset 0 0 transparent;
   }
 
   body::before { background: #eef2f8; }
@@ -988,4 +1008,57 @@ body::before {
   .btn-ghost:active, .filter-chip:active, .cgpa-slider::-webkit-slider-thumb:hover {
     transform: none !important;
   }
+}
+
+/* Shared navigation and campus banner */
+.page { padding-top: 20px; }
+.site-header { padding: 0; margin-bottom: 22px; }
+.brand-row { border-bottom: 1px solid #d9e2f1; padding-bottom: 16px; margin-bottom: 0; }
+.brand-mark { background: #2453d4; width: 38px; height: 38px; box-shadow: none; }
+.brand-name { font-size: 22px; letter-spacing: -.045em; }
+.page-nav { background: #e5ecf8; border: none; box-shadow: none; }
+.nav-pill { min-height: 36px; padding-inline: 18px; }
+.nav-pill.is-current { background: #fff; color: var(--blue-strong); box-shadow: 0 2px 5px #1129571a; }
+.hero-copy { padding: 24px 0 3px; }
+.kicker { color: var(--blue-text); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; margin: 0 0 7px; }
+.hero-copy h1 { letter-spacing: -.05em; }
+.hero-lead { color: var(--ink-muted); font-size: 15px; }
+@media (min-width: 760px) {
+  .hero-copy { background: url(campus.svg) right bottom / 38% auto no-repeat; padding-right: 40%; min-height: 148px; }
+}
+@media (max-width: 520px) {
+  .brand-row { gap: 6px; padding-bottom: 12px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-name { font-size: 18px; }
+  .nav-pill { font-size: 12px; padding-inline: 9px; }
+  .hero-copy { padding-top: 18px; }
+  .hero-lead { font-size: 14px; }
+  .page { padding-top: 12px; }
+  .site-header { margin-bottom: 14px; }
+}
+@media (max-width: 360px) {
+  .nav-pill { font-size: 11px; padding-inline: 6px; }
+  .label-row { flex-wrap: wrap; }
+}
+.workspace { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .workspace { grid-template-columns: 372px minmax(0, 1fr); }
+}
+@media (min-width: 900px) and (min-height: 850px) {
+  .controls-column { position: sticky; top: 20px; }
+}
+.controls-column:focus-within { position: relative; z-index: 10; }
+.input { border-radius: 11px; background-color: #f8faff; border-color: #ccd7ea; box-shadow: none; font-size: 16px; }
+.select-input { font-size: 14px; padding-left: 11px; }
+.formula-box { background: #eef4ff; border: 0; }
+.formula-math { font-size: 13px; }
+.card-head h2 { letter-spacing: -.025em; }
+.btn-ghost { box-shadow: none; border-color: #d8e2f3; }
+.combobox-list { background: #fff; }
+.disclaimer-footer { box-shadow: none; background: transparent; }
+@media (max-width: 559px) {
+  .formula-box { padding: 12px; }
+  .select-input { font-size: 16px; }
+  .grades-grid .select-input { padding: 9px 25px 9px 8px; background-position: right 7px center; }
 }

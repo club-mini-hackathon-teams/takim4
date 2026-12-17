@@ -8,7 +8,7 @@
 
   function populateGradeSelect(select) {
     App.dom.clearChildren(select);
-    select.appendChild(App.dom.el("option", { value: "", text: "Select grade (0)" }));
+    select.appendChild(App.dom.el("option", { value: "", text: "Select grade" }));
     App.data.gradeLetters.forEach(function (letter) {
       const text = letter + " (+" + App.data.pointsForGrade(letter) + ")";
       select.appendChild(App.dom.el("option", { value: letter, text: text }));

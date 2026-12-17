@@ -15,7 +15,11 @@
     <header class="site-header">
       <div class="brand-row">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">BP</span>
+          <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M3 9l13 5 13-5v14l-13 5-13-5z" fill="#fff"/>
+            <path d="M16 14v14" stroke="#2555dc" stroke-width="2"/>
+            <path d="M4 4l12 5 12-5" stroke="#94f1d7" stroke-width="3"/>
+          </svg></span>
           <span class="brand-name">BilPlan</span>
         </div>
         <nav class="page-nav" aria-label="BilPlan tools">
@@ -24,10 +28,9 @@
         </nav>
       </div>
       <div class="hero-copy">
+        <p class="kicker">Course simulator</p>
         <h1>What if I fail?</h1>
-        <p class="hero-lead">
-          Pick your semester and tap any course to estimate how an F could shift your CGPA, Erasmus eligibility, and downstream courses.
-        </p>
+        <p class="hero-lead">Choose a course to see how an F could affect your CGPA, Erasmus eligibility and future courses.</p>
       </div>
     </header>
 
@@ -35,7 +38,7 @@
       <aside class="controls-column" aria-label="Academic profile inputs">
         <section class="card form-card">
           <div class="card-head">
-            <h2>Your Academic Profile</h2>
+            <h2>Academic profile</h2>
             <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
           </div>
 
@@ -132,7 +135,7 @@
         <section class="card courses-card" id="courses-section" aria-labelledby="courses-heading" tabindex="-1">
           <div class="card-head">
             <div>
-              <h2 id="courses-heading">This Semester's Courses</h2>
+              <h2 id="courses-heading">Semester courses</h2>
               <p class="card-subtitle" id="courses-subtitle">Tap any course or elective slot to estimate the impact of failing it.</p>
             </div>
             <span class="count-chip" id="courses-count-chip" hidden></span>

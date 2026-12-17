@@ -15,19 +15,22 @@
     <header class="site-header">
       <div class="brand-row">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">BP</span>
+          <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M3 9l13 5 13-5v14l-13 5-13-5z" fill="#fff"/>
+            <path d="M16 14v14" stroke="#2555dc" stroke-width="2"/>
+            <path d="M4 4l12 5 12-5" stroke="#94f1d7" stroke-width="3"/>
+          </svg></span>
           <span class="brand-name">BilPlan</span>
         </div>
-        <nav aria-label="BilPlan tools" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <a href="whatif.html" class="btn-ghost" style="text-decoration:none">What if I fail?</a>
-          <span class="season-pill">2026–2027 Placement Data</span>
+        <nav class="page-nav" aria-label="BilPlan tools">
+          <a href="index.html" class="nav-pill is-current" aria-current="page">Erasmus Score</a>
+          <a href="whatif.html" class="nav-pill">What if I fail?</a>
         </nav>
       </div>
       <div class="hero-copy">
+        <p class="kicker">2026&ndash;2027 placements</p>
         <h1>Can I go on Erasmus?</h1>
-        <p class="hero-lead">
-          Calculate your official Bilkent application score and compare it against last year's accepted students in your department.
-        </p>
+        <p class="hero-lead">Compare your Bilkent score with accepted students in your department.</p>
       </div>
     </header>
 
@@ -35,7 +38,7 @@
       <aside class="controls-column" aria-label="Score calculator inputs">
         <section class="card form-card">
           <div class="card-head">
-            <h2>Your Academic Profile</h2>
+            <h2>Academic profile</h2>
             <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
           </div>
 
@@ -54,7 +57,7 @@
                   aria-haspopup="listbox"
                   autocomplete="off"
                   spellcheck="false"
-                  placeholder="Search department (e.g. Bilgisayar, Isletme)..."
+                  placeholder="Search departments"
                 >
                 <button
                   type="button"
