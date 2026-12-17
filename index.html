@@ -12,26 +12,60 @@
   <a class="skip-link" href="#results">Skip to results</a>
 
   <div class="page">
-    <header class="site-header">
-      <div class="brand-row">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <path d="M3 9l13 5 13-5v14l-13 5-13-5z" fill="#fff"/>
-            <path d="M16 14v14" stroke="#2555dc" stroke-width="2"/>
-            <path d="M4 4l12 5 12-5" stroke="#94f1d7" stroke-width="3"/>
-          </svg></span>
-          <span class="brand-name">BilPlan</span>
-        </div>
-      </div>
-      <div class="hero-copy">
-        <p class="kicker">2026&ndash;2027 placements</p>
-        <h1>Can I go on Erasmus?</h1>
-        <p class="hero-lead">Compare your Bilkent score with accepted students in your department.</p>
-      </div>
-    </header>
-
     <main class="workspace">
-      <aside class="controls-column" aria-label="Score calculator inputs">
+      <div class="controls-column">
+        <header class="mast">
+          <div class="brand"><span class="spark" aria-hidden="true"></span>BilPlan</div>
+          <span>Bilkent University<br>Ankara, TR</span>
+        </header>
+        <section class="card score-card" id="results" tabindex="-1" aria-labelledby="score-heading" aria-live="polite">
+          <div class="score-header">
+            <div>
+              <h2 id="score-heading" class="eyebrow">Your Erasmus Score</h2>
+              <div class="dial" aria-hidden="true">
+                <svg viewBox="0 0 400 165">
+                  <g id="ticks"></g>
+                  <path id="sweep" d="M45 160A155 155 0 0 1 355 160" pathLength="102" stroke-dasharray="102" stroke-dashoffset="102"/>
+                  <text x="7" y="163">0</text><text x="393" y="163" text-anchor="end">102</text>
+                </svg>
+              </div>
+              <div class="score-display-row">
+                <p class="score-value" id="score-total">—</p>
+                <span class="score-cap" id="score-cap">/ 102</span>
+              </div>
+            </div>
+            <div id="eligibility-badge" class="status-pill pill-neutral">Enter CGPA</div>
+          </div>
+
+          <div id="ineligible-banner" class="alert-banner" role="status" hidden></div>
+
+          <div class="breakdown-grid" id="score-breakdown" aria-label="Score breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label">CGPA Points</span>
+              <span class="breakdown-value" id="pts-gpa">—</span>
+              <span class="breakdown-sub">max 50.00</span>
+            </div>
+            <div class="breakdown-op" aria-hidden="true">+</div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">ENG 101</span>
+              <span class="breakdown-value" id="pts-eng101">—</span>
+              <span class="breakdown-sub" id="pts-eng101-grade">grade —</span>
+            </div>
+            <div class="breakdown-op" aria-hidden="true">+</div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">ENG 102</span>
+              <span class="breakdown-value" id="pts-eng102">—</span>
+              <span class="breakdown-sub" id="pts-eng102-grade">grade —</span>
+            </div>
+          </div>
+
+          <div class="composition-bar" id="composition-bar" aria-hidden="true">
+            <div class="comp-seg comp-gpa" id="comp-gpa"></div>
+            <div class="comp-seg comp-eng" id="comp-eng"></div>
+          </div>
+        </section>
+
+
         <section class="card form-card">
           <div class="card-head">
             <h2>Academic profile</h2>
@@ -134,58 +168,25 @@
           </form>
 
           <div class="formula-box" aria-label="Bilkent Erasmus scoring formula">
-            <p class="formula-title">Official Formula</p>
+            <p class="formula-title">Official formula</p>
             <p class="formula-math">Score = <sup>100</sup>&frasl;<sub>3</sub> &times; (CGPA &minus; 2.5)<br>+ ENG&nbsp;101 + ENG&nbsp;102</p>
             <p class="formula-note">Max score is 102.00 (50 from CGPA + 52 from two A+ grades).</p>
           </div>
         </section>
-      </aside>
+      </div>
 
-      <div class="results-column" id="results" tabindex="-1">
-        <section class="card score-card" aria-labelledby="score-heading" aria-live="polite">
-          <div class="score-header">
-            <div>
-              <h2 id="score-heading" class="eyebrow">Your Erasmus Score</h2>
-              <div class="score-display-row">
-                <p class="score-value" id="score-total">—</p>
-                <span class="score-cap" id="score-cap">/ 102</span>
-              </div>
-            </div>
-            <div id="eligibility-badge" class="status-pill pill-neutral">Enter CGPA</div>
+      <div class="results-column">
+        <header class="cover">
+          <div class="edition"><span>Student exchange</span><span>2026 &ndash; 2027</span></div>
+          <div class="poster">
+            <h1>Erasmus<span class="sr-only"> score calculator</span></h1>
           </div>
-
-          <div id="ineligible-banner" class="alert-banner" role="status" hidden></div>
-
-          <div class="breakdown-grid" id="score-breakdown" aria-label="Score breakdown">
-            <div class="breakdown-item">
-              <span class="breakdown-label">CGPA Points</span>
-              <span class="breakdown-value" id="pts-gpa">—</span>
-              <span class="breakdown-sub">max 50.00</span>
-            </div>
-            <div class="breakdown-op" aria-hidden="true">+</div>
-            <div class="breakdown-item">
-              <span class="breakdown-label">ENG 101</span>
-              <span class="breakdown-value" id="pts-eng101">—</span>
-              <span class="breakdown-sub" id="pts-eng101-grade">grade —</span>
-            </div>
-            <div class="breakdown-op" aria-hidden="true">+</div>
-            <div class="breakdown-item">
-              <span class="breakdown-label">ENG 102</span>
-              <span class="breakdown-value" id="pts-eng102">—</span>
-              <span class="breakdown-sub" id="pts-eng102-grade">grade —</span>
-            </div>
-          </div>
-
-          <div class="composition-bar" id="composition-bar" aria-hidden="true">
-            <div class="comp-seg comp-gpa" id="comp-gpa"></div>
-            <div class="comp-seg comp-eng" id="comp-eng"></div>
-          </div>
-        </section>
-
+          <p>Compare your score with accepted students in your department.</p>
+        </header>
         <section class="card standing-card" aria-labelledby="standing-heading">
           <div class="card-head">
             <div>
-              <h2 id="standing-heading">Department Standing</h2>
+              <h2 id="standing-heading">Department standing</h2>
               <p class="card-subtitle" id="standing-subtitle">Select a department to view 2026–2027 score ranges.</p>
             </div>
             <span class="count-chip" id="dept-total-chip" hidden></span>
@@ -208,7 +209,7 @@
         <section class="card universities-card" aria-labelledby="uni-heading">
           <div class="card-head uni-head">
             <div>
-              <h2 id="uni-heading">Partner Universities</h2>
+              <h2 id="uni-heading">Partner universities</h2>
               <p class="card-subtitle" id="uni-subtitle">Accepted placements by partner university from last year.</p>
             </div>
           </div>

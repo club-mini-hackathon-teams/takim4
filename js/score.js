@@ -5,6 +5,16 @@
   const refs = App.refs;
   const format = App.format;
   const MIN_CGPA = 2.5;
+  const ticks = document.getElementById("ticks");
+  const sweep = document.getElementById("sweep");
+  for (let i = 0; i <= 102; i++) {
+    const tick = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const major = i % 17 === 0;
+    tick.setAttribute("d", major ? "M45 160h65" : "M45 160h22");
+    tick.setAttribute("transform", "rotate(" + (180 * i / 102) + " 200 160)");
+    if (major) tick.setAttribute("class", "major");
+    ticks.appendChild(tick);
+  }
 
   /*
    * Returns { status, error, cgpaNum, result, eng101Pts, eng102Pts } where status is
@@ -120,6 +130,8 @@
   }
 
   function render(scoreState) {
+    const total = scoreState.status === "eligible" ? scoreState.result.total : 0;
+    sweep.style.strokeDashoffset = String(102 - total);
     renderCgpaError(scoreState.error);
     renderEnglishPoints(scoreState);
     if (scoreState.status === "eligible") {
