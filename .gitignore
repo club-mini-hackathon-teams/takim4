@@ -9,3 +9,10 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local API credentials
+*.key
+api-keys.json
+api_keys.json
+elevenlabs.key
+elevenlabs_api_key.txt
