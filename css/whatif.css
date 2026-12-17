@@ -670,3 +670,17 @@
     transform: none !important;
   }
 }
+
+.course-card {
+  background: #f8faff;
+  border-color: #d7e1f2;
+  box-shadow: none;
+  gap: 12px;
+}
+.course-card:hover { background: #eff5ff; border-color: #87a6ef; }
+.course-card.is-selected { background: #edf3ff; box-shadow: inset 0 0 0 1px var(--blue); }
+.course-code-badge { border-radius: 6px; }
+.course-name { line-height: 1.4; }
+.course-meta-row { margin-top: auto; }
+.impact-card { scroll-margin-top: 12px; }
+.impact-card:focus-visible { outline: 3px solid var(--blue); }

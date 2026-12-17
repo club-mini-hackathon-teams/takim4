@@ -1048,7 +1048,7 @@ body {
 @media (min-width: 900px) and (min-height: 850px) {
   .controls-column { position: sticky; top: 20px; }
 }
-.controls-column:focus-within { position: relative; z-index: 10; }
+.controls-column:focus-within { z-index: 10; }
 .input { border-radius: 11px; background-color: #f8faff; border-color: #ccd7ea; box-shadow: none; font-size: 16px; }
 .select-input { font-size: 14px; padding-left: 11px; }
 .formula-box { background: #eef4ff; border: 0; }
@@ -1061,4 +1061,32 @@ body {
   .formula-box { padding: 12px; }
   .select-input { font-size: 16px; }
   .grades-grid .select-input { padding: 9px 25px 9px 8px; background-position: right 7px center; }
+}
+
+/* Score and placement summary */
+.score-card:not(.is-ineligible) {
+  color: white;
+  background: radial-gradient(ellipse at 95% 5%, #2858bd, transparent 70%), #12295c;
+  border-color: transparent;
+  box-shadow: 0 12px 28px -14px #1a409d80;
+  --ink-muted: #d3e2ff;
+  --glass-hairline: #ffffff35;
+  --glass-track: #ffffff30;
+  --glass-bg-subtle: #ffffff10;
+  --glass-edge-soft: #ffffff20;
+}
+.score-card:not(.is-ineligible) .eyebrow { color: #deebff; }
+.score-card .pill-neutral { color: #fff; background: #ffffff18; border-color: #ffffff55; }
+.score-card .pill-eligible { color: #064e42; background: #a3f4d9; }
+.score-card .comp-gpa { background: #7eaaff; }
+.score-card .comp-eng { background: #65e7c9; }
+.breakdown-value { font-size: 21px; }
+.breakdown-label, .breakdown-sub { font-size: 12px; }
+.empty-state { background: #f7f9fe; border-color: #c9d5e9; }
+.stat-box, .uni-card { border-color: var(--glass-edge); }
+@media (max-width: 400px) {
+  .breakdown-item { padding-inline: 4px; text-align: center; }
+  .breakdown-grid { gap: 2px; }
+  .breakdown-label, .breakdown-sub { font-size: 10.5px; }
+  .breakdown-value { font-size: 17px; }
 }
