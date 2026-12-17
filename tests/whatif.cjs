@@ -9,6 +9,9 @@ assert.throws(() => WhatIf.cgpaAfterFail(4.1, 10, 3), RangeError);
 assert.throws(() => WhatIf.cgpaAfterFail(3, -1, 3), RangeError);
 assert.throws(() => WhatIf.cgpaAfterFail(3, 1, Infinity), RangeError);
 
+assert.strictEqual(WhatIf.cgpaAfterFail(2.50, 97, 3), 2.43);
+assert.strictEqual(WhatIf.cgpaAfterFail(2.49, 97, 3), 2.42);
+
 const curriculum = { semesters: [
   { year: 1, term: 'Autumn', courses: [{ code: 'A', name: 'Alpha', credits: 3 }, { code: 'B', name: 'Beta', credits: null }] },
   { year: 1, term: 'Spring', courses: [{ code: 'C', name: 'Gamma', credits: 4, prerequisites: ['A'] }] },

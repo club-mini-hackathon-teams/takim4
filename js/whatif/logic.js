@@ -9,7 +9,10 @@
     }
     var totalCredits = gradedCredits + courseCredits;
     if (totalCredits === 0) return cgpa;
-    return Math.round((cgpa * gradedCredits / totalCredits) * 100) / 100;
+    // Keep two-decimal inputs in hundredths until the final division.
+    var hundredths = Math.round(cgpa * 100);
+    var scaled = hundredths / 100 === cgpa ? hundredths : cgpa * 100;
+    return Math.round(scaled * gradedCredits / totalCredits) / 100;
   }
 
   function termOrder(term) {
