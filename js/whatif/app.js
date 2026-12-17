@@ -52,12 +52,16 @@
   function selectCourse(index) {
     state.selectedCourseIndex = index;
     saveAndRender();
+    refs.impactSection.focus({ preventScroll: true });
     scrollImpactIntoView();
   }
 
   function clearSelection() {
+    const index = state.selectedCourseIndex;
     state.selectedCourseIndex = null;
     saveAndRender();
+    const course = refs.coursesGrid.children[index];
+    if (course) course.focus();
   }
 
   function resetAll() {

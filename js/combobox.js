@@ -65,6 +65,8 @@
         },
         onMouseDown: function (event) {
           event.preventDefault();
+        },
+        onClick: function () {
           select(item.value);
         },
         onMouseEnter: function () {
@@ -237,8 +239,11 @@
     refs.deptInput.addEventListener("focus", handleFocus);
     refs.deptInput.addEventListener("input", handleInput);
     refs.deptInput.addEventListener("keydown", handleKeydown);
-    refs.deptInput.addEventListener("blur", handleBlur);
-    refs.deptToggleBtn.addEventListener("mousedown", handleToggle);
+    refs.deptCombobox.addEventListener("focusout", handleBlur);
+    refs.deptToggleBtn.addEventListener("mousedown", function (event) {
+      event.preventDefault();
+    });
+    refs.deptToggleBtn.addEventListener("click", handleToggle);
     refs.deptClearBtn.addEventListener("click", handleClear);
   }
 
