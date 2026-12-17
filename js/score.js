@@ -27,7 +27,11 @@
       scoreState.status = "empty";
     } else {
       scoreState.cgpaNum = Number(raw);
-      applyComputedScore(scoreState, state);
+      if (Math.round(scoreState.cgpaNum * 100) / 100 !== scoreState.cgpaNum) {
+        scoreState.error = "Use at most two decimal places for CGPA.";
+      } else {
+        applyComputedScore(scoreState, state);
+      }
     }
     return scoreState;
   }

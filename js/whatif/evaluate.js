@@ -6,7 +6,7 @@
 
   function computeAfterCgpa(profile, course) {
     const noCgpaEffect = course.credits == null || course.credits <= 0;
-    if (!profile.cgpaValid || !profile.creditsValid) {
+    if (!profile.cgpaValid || (!noCgpaEffect && !profile.creditsValid)) {
       return { ready: false, noCgpaEffect: noCgpaEffect, afterCgpa: null, afterCredits: null };
     }
     if (noCgpaEffect) {

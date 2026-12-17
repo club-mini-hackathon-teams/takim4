@@ -89,6 +89,9 @@
     if (!Number.isFinite(num) || num < 0 || num > 4) {
       return { value: null, empty: false, error: "CGPA must be between 0.00 and 4.00." };
     }
+    if (Math.round(num * 100) / 100 !== num) {
+      return { value: null, empty: false, error: "Use at most two decimal places for CGPA." };
+    }
     return { value: num, empty: false, error: "" };
   }
 
@@ -101,8 +104,8 @@
       return { value: null, empty: true, error: "Enter your graded credits so far (0 or more)." };
     }
     const num = Number(raw);
-    if (!Number.isFinite(num) || num < 0) {
-      return { value: null, empty: false, error: "Graded credits must be 0 or greater." };
+    if (!Number.isInteger(num) || num < 0 || num > 300) {
+      return { value: null, empty: false, error: "Enter a whole number of credits from 0 to 300." };
     }
     return { value: num, empty: false, error: "" };
   }
